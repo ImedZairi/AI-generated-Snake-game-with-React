@@ -1,0 +1,6 @@
+{
+  "name": "Synth Snake Music Player",
+  "description": "An interactive retro Snake game integrated with a dark neon synthwave music player and procedural audio synthesizers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

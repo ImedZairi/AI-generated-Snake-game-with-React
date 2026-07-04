@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "VT323", monospace;
+  --font-tech: "Share Tech Mono", monospace;
+}
+
+/* --- CYBERNETIC GLITCH DESIGN SYSTEM --- */
+
+/* Text Glitch Effect */
+.glitch-text {
+  position: relative;
+  text-shadow: 0.05em 0 0 rgba(255, 0, 85, 0.75),
+              -0.025em -0.05em 0 rgba(0, 223, 252, 0.75),
+              0.025em 0.05em 0 rgba(255, 224, 0, 0.75);
+  animation: glitch-skew 1s infinite linear alternate-reverse;
+}
+
+.glitch-text::before, .glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.glitch-text::before {
+  left: 2px;
+  text-shadow: -2px 0 #ff00ff;
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim-1 5s infinite linear alternate-reverse;
+}
+
+.glitch-text::after {
+  left: -2px;
+  text-shadow: -2px 0 #00ffff, 0 2px #ff00ff;
+  clip: rect(85px, 450px, 140px, 0);
+  animation: glitch-anim-2 5s infinite linear alternate-reverse;
+}
+
+/* CRT Screen Static Line / Scanline Flicker */
+.crt-static {
+  position: relative;
+  overflow: hidden;
+}
+
+.crt-static::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 20;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+}
+
+.crt-flicker {
+  animation: crt-flicker-anim 0.15s infinite;
+}
+
+/* CRT Screen Tearing */
+.screen-tear {
+  animation: tear-anim 3s infinite steps(1);
+}
+
+/* Cyber Terminal Scan bar */
+.scan-bar {
+  width: 100%;
+  height: 4px;
+  background: rgba(0, 255, 255, 0.6);
+  position: absolute;
+  top: 0;
+  left: 0;
+  box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff;
+  animation: scan-anim 4s linear infinite;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Custom Raw Grid for Glitch Art Background */
+.glitch-grid {
+  background-image: 
+    linear-gradient(rgba(0, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.magenta-grid {
+  background-image: 
+    linear-gradient(rgba(244, 63, 94, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(244, 63, 94, 0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Keyframes */
+@keyframes glitch-anim-1 {
+  0% { clip: rect(15px, 9999px, 66px, 0); transform: skew(0.3deg); }
+  5% { clip: rect(34px, 9999px, 5px, 0); transform: skew(0.8deg); }
+  10% { clip: rect(82px, 9999px, 55px, 0); transform: skew(-0.5deg); }
+  15% { clip: rect(11px, 9999px, 92px, 0); transform: skew(0.1deg); }
+  20% { clip: rect(4px, 9999px, 27px, 0); transform: skew(-0.8deg); }
+  25% { clip: rect(120px, 9999px, 140px, 0); transform: skew(0.5deg); }
+  30% { clip: rect(45px, 9999px, 78px, 0); transform: skew(-0.2deg); }
+  35% { clip: rect(98px, 9999px, 12px, 0); transform: skew(0.6deg); }
+  40% { clip: rect(6px, 9999px, 84px, 0); transform: skew(-0.7deg); }
+  45% { clip: rect(134px, 9999px, 45px, 0); transform: skew(0.3deg); }
+  50% { clip: rect(89px, 9999px, 122px, 0); transform: skew(0deg); }
+  55% { clip: rect(23px, 9999px, 67px, 0); transform: skew(-0.4deg); }
+  60% { clip: rect(112px, 9999px, 9px, 0); transform: skew(0.8deg); }
+  65% { clip: rect(45px, 9999px, 131px, 0); transform: skew(-0.1deg); }
+  70% { clip: rect(8px, 9999px, 45px, 0); transform: skew(0.4deg); }
+  75% { clip: rect(90px, 9999px, 112px, 0); transform: skew(-0.5deg); }
+  80% { clip: rect(56px, 9999px, 78px, 0); transform: skew(0.2deg); }
+  85% { clip: rect(122px, 9999px, 10px, 0); transform: skew(-0.6deg); }
+  90% { clip: rect(14px, 9999px, 56px, 0); transform: skew(0.7deg); }
+  95% { clip: rect(78px, 9999px, 129px, 0); transform: skew(-0.3deg); }
+  100% { clip: rect(3px, 9999px, 90px, 0); transform: skew(0.1deg); }
+}
+
+@keyframes glitch-anim-2 {
+  0% { clip: rect(65px, 9999px, 110px, 0); transform: skew(-0.4deg); }
+  5% { clip: rect(5px, 9999px, 85px, 0); transform: skew(0.2deg); }
+  10% { clip: rect(110px, 9999px, 45px, 0); transform: skew(-0.8deg); }
+  15% { clip: rect(34px, 9999px, 130px, 0); transform: skew(0.5deg); }
+  20% { clip: rect(88px, 9999px, 12px, 0); transform: skew(-0.1deg); }
+  25% { clip: rect(4px, 9999px, 67px, 0); transform: skew(0.6deg); }
+  30% { clip: rect(140px, 9999px, 90px, 0); transform: skew(-0.7deg); }
+  35% { clip: rect(23px, 9999px, 112px, 0); transform: skew(0.3deg); }
+  40% { clip: rect(78px, 9999px, 8px, 0); transform: skew(-0.3deg); }
+  45% { clip: rect(12px, 9999px, 56px, 0); transform: skew(0.8deg); }
+  50% { clip: rect(90px, 9999px, 122px, 0); transform: skew(-0.2deg); }
+  55% { clip: rect(45px, 9999px, 14px, 0); transform: skew(0.4deg); }
+  60% { clip: rect(134px, 9999px, 89px, 0); transform: skew(-0.5deg); }
+  65% { clip: rect(8px, 9999px, 45px, 0); transform: skew(0.1deg); }
+  70% { clip: rect(112px, 9999px, 78px, 0); transform: skew(-0.6deg); }
+  75% { clip: rect(56px, 9999px, 120px, 0); transform: skew(0.7deg); }
+  80% { clip: rect(10px, 9999px, 5px, 0); transform: skew(-0.1deg); }
+  85% { clip: rect(98px, 9999px, 134px, 0); transform: skew(0.5deg); }
+  90% { clip: rect(45px, 9999px, 90px, 0); transform: skew(-0.4deg); }
+  95% { clip: rect(129px, 9999px, 112px, 0); transform: skew(0.2deg); }
+  100% { clip: rect(67px, 9999px, 45px, 0); transform: skew(-0.3deg); }
+}
+
+@keyframes glitch-skew {
+  0% { transform: skew(3deg); }
+  10% { transform: skew(-2deg); }
+  20% { transform: skew(1deg) scaleY(1); }
+  30% { transform: skew(-4deg); }
+  40% { transform: skew(2deg); }
+  50% { transform: skew(-1deg) scaleY(0.98); }
+  60% { transform: skew(3deg); }
+  70% { transform: skew(-3deg); }
+  80% { transform: skew(1deg); }
+  90% { transform: skew(-2deg); }
+  100% { transform: skew(0deg); }
+}
+
+@keyframes crt-flicker-anim {
+  0% { opacity: 0.985; }
+  50% { opacity: 1.0; }
+  100% { opacity: 0.99; }
+}
+
+@keyframes tear-anim {
+  0%, 93%, 100% { transform: skewX(0deg) scaleY(1); }
+  94% { transform: skewX(10deg) scaleY(1.05); filter: hue-rotate(90deg); }
+  95% { transform: skewX(-15deg) scaleY(0.95); filter: invert(1); }
+  96% { transform: skewX(0deg) scaleY(1); filter: none; }
+}
+
+@keyframes scan-anim {
+  0% { top: -10px; }
+  100% { top: 100%; }
+}
